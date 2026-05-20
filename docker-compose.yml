@@ -2,19 +2,20 @@ services:
   slack-rca-bot:
     build:
       context: .
-      args:
-        - GITHUB_REPO=${GITHUB_REPO:-${BACKEND_REPO_URL}}
-        - GIT_CLONE_TOKEN=${GIT_CLONE_TOKEN}
-        - BACKEND_BRANCH=${BACKEND_BRANCH}
     container_name: slack-rca-bot
     ports:
       - "8000:8000"
     env_file:
       - .env
+    volumes:
+      - chroma_data:/app/chroma_db
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/')"]
       interval: 30s
       timeout: 3s
       retries: 3
-      start_period: 5s
+      start_period: 60s
+
+volumes:
+  chroma_data:
