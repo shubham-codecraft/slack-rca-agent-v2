@@ -15,7 +15,10 @@ RUN poetry config virtualenvs.create false \
 
 COPY src/ ./src/
 
-RUN useradd -m -u 1001 appuser && chown -R appuser:appuser /app
+RUN useradd -m -u 1001 appuser \
+    && mkdir -p /app/chroma_db \
+    && chown -R appuser:appuser /app
+
 USER appuser
 
 EXPOSE 8000
