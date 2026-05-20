@@ -184,7 +184,22 @@ https://your-ngrok-id.ngrok.io/slack/events
 ```
 
 ---
+Docker
+Run with Docker Compose
+```bash
 
+docker compose up --build
+```
+
+On first run this builds the image, installs dependencies, and starts the server. ChromaDB data persists in a named volume across restarts.
+Run manually
+
+```bash
+
+docker build -t slack-rca-agent .
+
+docker run -p 8000:8000 --env-file .env slack-rca-agent
+```
 ## Switching LLM provider
 
 Only `.env` needs to change — no code modifications:
